@@ -1,0 +1,50 @@
+
+{% extends 'base.html' %}
+
+{% block title %}C Quest | Learn C Programming{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="eyebrow">LEVEL UP YOUR LOGIC</div>
+
+    <h1>
+        Learn C.<br>
+        <span>One challenge at a time.</span>
+    </h1>
+
+    <p>
+        A coding-practice platform with points, badges and a leaderboard.
+    </p>
+
+    <a class="btn" href="{% url 'register' %}">
+        Create student account
+    </a>
+
+    <a class="btn secondary" href="{% url 'login' %}">
+        Sign in
+    </a>
+
+    <div class="stats">
+
+        <div>
+            <b>01</b>
+            <small>Choose a challenge</small>
+        </div>
+
+        <div>
+            <b>02</b>
+            <small>Submit your answer</small>
+        </div>
+
+        <div>
+            <b>03</b>
+            <small>Earn points & badges</small>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,86 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | C Quest{% endblock %}
+
+{% block content %}
+
+<div class="dashhead">
+    <div>
+        <div class="eyebrow">STUDENT DASHBOARD</div>
+        <h1>Hey, {{ user.username }} 👋</h1>
+        <p class="muted">Choose a challenge and keep learning.</p>
+    </div>
+
+    <div class="score">
+        <strong>{{ profile.total_points }}</strong>
+        <span>POINTS</span>
+    </div>
+</div>
+
+<div class="grid">
+
+    <section class="panel">
+        <div class="sectionhead">
+            <h2>Challenges</h2>
+            <span>{{ questions|length }} available</span>
+        </div>
+
+        {% for q in questions %}
+            <a class="challenge" href="{% url 'question_detail' q.id %}">
+                <div>
+                    <small>{{ q.difficulty }}</small>
+                    <h3>{{ q.title }}</h3>
+                    <p>{{ q.description|truncatechars:100 }}</p>
+                </div>
+
+                <div class="points">
+                    +{{ q.points }} pts<br>
+
+                    {% if q.id in solved_ids %}
+                        Solved ✓
+                    {% else %}
+                        Start →
+                    {% endif %}
+                </div>
+            </a>
+        {% empty %}
+            <p>No questions yet. Admin can add questions in Django Admin.</p>
+        {% endfor %}
+    </section>
+
+    <aside>
+
+        <section class="panel">
+            <h2>Your badges</h2>
+
+            <div class="badges">
+                {% for item in earned_badges %}
+                    <div class="badge">
+                        <span>{{ item.badge.icon }}</span>
+                        <b>{{ item.badge.name }}</b>
+                    </div>
+                {% empty %}
+                    <p class="muted">Your first badge is waiting.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Badge roadmap</h2>
+
+            {% for b in badges %}
+                <p class="roadmap">
+                    {{ b.icon }} {{ b.name }}
+                    <span>{{ b.points_required }} pts</span>
+                </p>
+            {% empty %}
+                <p class="muted">No badges have been added yet.</p>
+            {% endfor %}
+        </section>
+
+    </aside>
+
+</div>
+
+{% endblock %}

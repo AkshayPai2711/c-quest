@@ -1,0 +1,69 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ question.title }} | C Quest{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'dashboard' %}" class="back">← Dashboard</a>
+
+<div class="panel question">
+
+    <div class="eyebrow">
+        {{ question.topic }} · {{ question.difficulty }} · +{{ question.points }} POINTS
+    </div>
+
+    <h1>{{ question.title }}</h1>
+
+    <p class="questiontext">
+        {{ question.description|linebreaksbr }}
+    </p>
+
+    {% if question.starter_code %}
+        <h3>Starter code</h3>
+        <pre><code>{{ question.starter_code }}</code></pre>
+    {% endif %}
+
+    {% if question.show_expected_output and question.expected_output %}
+    <h3>Expected output</h3>
+    <pre>{{ question.expected_output }}</pre>
+{% endif %}
+
+    {% if already_solved %}
+        <div class="notice">
+            You have already solved this question! You can practise again, but points will not be awarded twice.
+        </div>
+    {% elif previous_submission %}
+        <div class="notice">
+            Your previous answer was incorrect. Don't give up! Try again.
+        </div>
+    {% endif %}
+
+    {% if not already_solved %}
+        <form method="post">
+            {% csrf_token %}
+
+            <label>Your answer / output</label>
+
+            <textarea
+                name="answer"
+                rows="8"
+                required
+                placeholder="Type your answer here..."
+            ></textarea>
+
+            <p class="muted">
+                This version checks an exact text/output answer. It does not compile or execute C code.
+            </p>
+
+            <button class="btn" type="submit">
+                Submit answer
+            </button>
+        </form>
+    {% else %}
+        <p class="muted">Question completed successfully.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}
