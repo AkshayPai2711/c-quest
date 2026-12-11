@@ -1,1 +1,9 @@
-venv/\n__pycache__/\n*.pyc\ndb.sqlite3\n.env\nstaticfiles/\n
+
+venv/
+.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+db.sqlite3
+.env
+staticfiles/
